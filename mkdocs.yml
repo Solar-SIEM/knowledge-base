@@ -85,6 +85,122 @@ nav:
       - "Что такое SIEM?": to_newer/what_is_siem.md
   - Сбор событий:
       - Обзор: data-collection/overview.md
+      - Подключение источников:
+          - "Apache Software Foundation":
+              - "Apache HTTP Server": data-collection/sources/apache-software-foundation/apache-http-server.md
+          - "Arbor Networks":
+              - "Pravail APS": data-collection/sources/arbor-networks/pravail-aps.md
+          - "Arenadata":
+              - "ADB": data-collection/sources/arenadata/adb.md
+              - "ADCM": data-collection/sources/arenadata/adcm.md
+              - "ADS": data-collection/sources/arenadata/ads.md
+              - "QuickMarts": data-collection/sources/arenadata/quickmarts.md
+          - "Check Point":
+              - "Gaia OS — Expert Mode": data-collection/sources/check-point/gaia-os-expert-mode.md
+              - "NGFW": data-collection/sources/check-point/ngfw.md
+          - "Cisco":
+              - "ASA": data-collection/sources/cisco/asa.md
+              - "AsyncOS ESA": data-collection/sources/cisco/asyncos-esa.md
+              - "AsyncOS WSA": data-collection/sources/cisco/asyncos-wsa.md
+              - "Firepower": data-collection/sources/cisco/firepower.md
+              - "IOS": data-collection/sources/cisco/ios.md
+          - "Eltex":
+              - "Коммутаторы Eltex": data-collection/sources/eltex/kommutatory-eltex.md
+          - "Falco":
+              - "Falco": data-collection/sources/falco/falco.md
+          - "FreeIPA":
+              - "FreeIPA": data-collection/sources/freeipa/freeipa.md
+          - "FreeRADIUS":
+              - "FreeRADIUS": data-collection/sources/freeradius/freeradius.md
+          - "HashiCorp":
+              - "Vault 1.15": data-collection/sources/hashicorp/vault-1-15.md
+          - "ISC":
+              - "BIND 9": data-collection/sources/isc/bind-9.md
+          - "Keycloak":
+              - "Keycloak 21.1.1": data-collection/sources/keycloak/keycloak-21-1-1.md
+              - "Keycloak 26.2.2-alt": data-collection/sources/keycloak/keycloak-26-2-2-alt.md
+          - "MariaDB":
+              - "MariaDB — Unix": data-collection/sources/mariadb/mariadb-unix.md
+              - "MariaDB — Windows": data-collection/sources/mariadb/mariadb-windows.md
+          - "Microsoft":
+              - "Active Directory — аудит GPO": data-collection/sources/microsoft/active-directory-audit-gpo.md
+              - "AD CS": data-collection/sources/microsoft/ad-cs.md
+              - "AD FS": data-collection/sources/microsoft/ad-fs.md
+              - "DHCP": data-collection/sources/microsoft/dhcp.md
+              - "DNS": data-collection/sources/microsoft/dns.md
+              - "DNS и DHCP": data-collection/sources/microsoft/dns-i-dhcp.md
+              - "IIS": data-collection/sources/microsoft/iis.md
+              - "Network Policy Server": data-collection/sources/microsoft/network-policy-server.md
+              - "SQL Server": data-collection/sources/microsoft/sql-server.md
+              - "Windows": data-collection/sources/microsoft/windows.md
+              - "Windows Sysmon": data-collection/sources/microsoft/windows-sysmon.md
+          - "Netgate":
+              - "pfSense": data-collection/sources/netgate/pfsense.md
+          - "OpenConnect":
+              - "OpenConnect VPN Server": data-collection/sources/openconnect/openconnect-vpn-server.md
+          - "OpenLDAP":
+              - "OpenLDAP": data-collection/sources/openldap/openldap.md
+          - "Oracle":
+              - "MySQL — Unix": data-collection/sources/oracle/mysql-unix.md
+              - "MySQL — Windows": data-collection/sources/oracle/mysql-windows.md
+              - "Oracle Database": data-collection/sources/oracle/oracle-database.md
+          - "oVirt":
+              - "oVirt": data-collection/sources/ovirt/ovirt.md
+          - "Positive Technologies":
+              - "PT AF PRO 4.1": data-collection/sources/positive-technologies/pt-af-pro-4-1.md
+              - "PT Application Firewall": data-collection/sources/positive-technologies/pt-application-firewall.md
+              - "PT ISIM": data-collection/sources/positive-technologies/pt-isim.md
+          - "Postgres Professional":
+              - "Postgres Pro Standard 16 — pg_proaudit": data-collection/sources/postgres-professional/postgres-pro-standard-16-pg-proaudit.md
+          - "Radware":
+              - "DefensePro": data-collection/sources/radware/defensepro.md
+          - "Samba":
+              - "Samba DC": data-collection/sources/samba/samba-dc.md
+          - "Squid":
+              - "Squid": data-collection/sources/squid/squid.md
+          - "Stonesoft":
+              - "StoneGate FW": data-collection/sources/stonesoft/stonegate-fw.md
+          - "Tarantool":
+              - "Tarantool": data-collection/sources/tarantool/tarantool.md
+          - "VMware":
+              - "ESXi": data-collection/sources/vmware/esxi.md
+              - "vCenter": data-collection/sources/vmware/vcenter.md
+              - "vCloud Director 10": data-collection/sources/vmware/vcloud-director-10.md
+          - "WALLIX":
+              - "AdminBastion": data-collection/sources/wallix/adminbastion.md
+          - "АйТи Бастион":
+              - "СКДПУ НТ": data-collection/sources/ayti-bastion/skdpu-nt.md
+          - "Базальт СПО":
+              - "Альт 10 СП": data-collection/sources/bazal-t-spo/al-t-10-sp.md
+              - "Альт 8 СП": data-collection/sources/bazal-t-spo/al-t-8-sp.md
+          - "Базис":
+              - "Virtual Security 3.7.7": data-collection/sources/bazis/virtual-security-3-7-7.md
+          - "Вебмониторэкс":
+              - "WAF": data-collection/sources/vebmonitoreks/waf.md
+          - "ГК Солар":
+              - "Solar NGFW 1.4.1": data-collection/sources/gk-solar/solar-ngfw-1-4-1.md
+              - "Solar SafeInspect": data-collection/sources/gk-solar/solar-safeinspect.md
+              - "Solar webProxy 4.2.1": data-collection/sources/gk-solar/solar-webproxy-4-2-1.md
+          - "ИнфоТеКС":
+              - "ViPNet Coordinator": data-collection/sources/infoteks/vipnet-coordinator.md
+              - "ViPNet IDS": data-collection/sources/infoteks/vipnet-ids.md
+          - "Код Безопасности":
+              - "Secret Net Studio 8.6": data-collection/sources/kod-bezopasnosti/secret-net-studio-8-6.md
+              - "vGate R2 4.8": data-collection/sources/kod-bezopasnosti/vgate-r2-4-8.md
+              - "Континент 3.7": data-collection/sources/kod-bezopasnosti/kontinent-3-7.md
+              - "Континент 3.9": data-collection/sources/kod-bezopasnosti/kontinent-3-9.md
+              - "Континент 4": data-collection/sources/kod-bezopasnosti/kontinent-4.md
+          - "Лаборатория Касперского":
+              - "Endpoint Security для Linux": data-collection/sources/laboratoriya-kasperskogo/endpoint-security-dlya-linux.md
+              - "Secure Mail Gateway": data-collection/sources/laboratoriya-kasperskogo/secure-mail-gateway.md
+              - "Security Center": data-collection/sources/laboratoriya-kasperskogo/security-center.md
+              - "Security Center Linux 14": data-collection/sources/laboratoriya-kasperskogo/security-center-linux-14.md
+              - "Web Traffic Security": data-collection/sources/laboratoriya-kasperskogo/web-traffic-security.md
+          - "С-Терра":
+              - "С-Терра": data-collection/sources/s-terra/s-terra.md
+          - "Яндекс":
+              - "Yandex Cloud": data-collection/sources/yandeks/yandex-cloud.md
+              - "Яндекс Диск 360": data-collection/sources/yandeks/yandeks-disk-360.md
   - Интеграции:
       - Обзор: integrations/overview.md
       - "Интеграция Solar DNS RADAR и Solar SIEM": integrations/dns-radar-proxy-setup.md
