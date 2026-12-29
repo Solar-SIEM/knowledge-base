@@ -88,6 +88,7 @@ nav:
   - Интеграции:
       - Обзор: integrations/overview.md
       - "Интеграция Solar DNS RADAR и Solar SIEM": integrations/dns-radar-proxy-setup.md
+      - "DNS RADAR + SIEM + EDR: сценарий интеграции и реагирования": integrations/dns-radar-siem-edr.md
   - Детектирование:
       - Обзор: detection/overview.md
   - Реагирование:
