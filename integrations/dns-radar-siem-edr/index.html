@@ -1,0 +1,2500 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="База знаний Solar SIEM">
+      
+      
+      
+        <link rel="canonical" href="https://kb.heftech.ru/integrations/dns-radar-siem-edr/">
+      
+      
+        <link rel="prev" href="../dns-radar-proxy-setup/">
+      
+      
+        <link rel="next" href="../../detection/overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>DNS RADAR + SIEM + EDR: сценарий интеграции и реагирования - Solar SIEM Knowledge Base</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/light-theme.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/dark-theme.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/no-copy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dns-radar-siem-edr" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Solar SIEM Knowledge Base" class="md-header__button md-logo" aria-label="Solar SIEM Knowledge Base" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Solar SIEM Knowledge Base
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DNS RADAR + SIEM + EDR: сценарий интеграции и реагирования
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="deep-orange"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="cyan"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/solar-siem/knowledge-base" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    solar-siem/knowledge-base
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Установка
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../to_newer/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Новичку
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../data-collection/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Сбор событий
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Интеграции
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../detection/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Детектирование
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../response/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Реагирование
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../troubleshooting/overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Решение проблем
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Solar SIEM Knowledge Base" class="md-nav__button md-logo" aria-label="Solar SIEM Knowledge Base" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Solar SIEM Knowledge Base
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/solar-siem/knowledge-base" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    solar-siem/knowledge-base
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Установка
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Установка
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/ssl_cert_creation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Выпуск SSL-сертификата с помощью AD CS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Новичку
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Новичку
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../to_newer/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../to_newer/what_is_siem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Что такое SIEM?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сбор событий
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Сбор событий
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-collection/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Интеграции
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Интеграции
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns-radar-proxy-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Интеграция Solar DNS RADAR и Solar SIEM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS RADAR + SIEM + EDR: сценарий интеграции и реагирования
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS RADAR + SIEM + EDR: сценарий интеграции и реагирования
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dns-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Роль DNS RADAR в сценарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Роли продуктов в расследовании
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Роли продуктов в расследовании">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solar-dns-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar DNS RADAR: событие для корреляции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solar-siem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar SIEM: атрибуция и корреляция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solar-edr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar EDR: процесс и реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходные сообщения источников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат корреляции
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рабочий поток и сквозная последовательность
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Рабочий поток и сквозная последовательность">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сквозная последовательность
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solar-siem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация сценария реагирования в Solar SIEM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Реализация сценария реагирования в Solar SIEM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подключение источников и настройка коллектора
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-dns-radar-edr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Фильтры DNS RADAR и EDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Обогащение сведениями об узле
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Последовательность и создание алерта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Проверка корреляционного алерта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Создание СИБ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Атрибуция источника
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст события
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Процесс и реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика несрабатывания
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варианты сценария по уровню зрелости
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Варианты сценария по уровню зрелости">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Атрибуция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Снижение шума и triage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Расследование конечной точки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что проверить перед внедрением
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связанные материалы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Детектирование
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Детектирование
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../detection/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Реагирование
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Реагирование
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../response/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../response/hydra-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Запуск hydra (Linux)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../response/log-clearing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Очистка журнала событий (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../response/ntds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Дамп Active Directory Domain Database (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Решение проблем
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Решение проблем
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/log-collection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cбор диагностического архива
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/k9s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Диагностика и управление кластером Kubernetes через k9s
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dns-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Роль DNS RADAR в сценарии
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Роли продуктов в расследовании
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Роли продуктов в расследовании">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#solar-dns-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar DNS RADAR: событие для корреляции
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solar-siem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar SIEM: атрибуция и корреляция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solar-edr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solar EDR: процесс и реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Исходные сообщения источников
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат корреляции
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рабочий поток и сквозная последовательность
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Рабочий поток и сквозная последовательность">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сквозная последовательность
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solar-siem_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Реализация сценария реагирования в Solar SIEM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Реализация сценария реагирования в Solar SIEM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Подключение источников и настройка коллектора
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-dns-radar-edr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Фильтры DNS RADAR и EDR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Обогащение сведениями об узле
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Последовательность и создание алерта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Проверка корреляционного алерта
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Создание СИБ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Атрибуция источника
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Контекст события
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Процесс и реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диагностика несрабатывания
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Варианты сценария по уровню зрелости
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Варианты сценария по уровню зрелости">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Атрибуция
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Снижение шума и triage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Расследование конечной точки
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Реагирование
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что проверить перед внедрением
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Итог
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Связанные материалы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dns-radar-siem-edr">DNS RADAR + SIEM + EDR: разбор сценария интеграции<a class="headerlink" href="#dns-radar-siem-edr" title="Permanent link">&para;</a></h1>
+<p>В статье показан тестовый сценарий, в котором Solar SIEM объединяет события DNS RADAR и Solar EDR, формирует корреляционный алерт, создаёт СИБ и запускает реагирование на конечном хосте. Связка DNS-защиты, SIEM и EDR закрывает разные вопросы одного расследования:</p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>На какой вопрос отвечает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Solar DNS RADAR</strong></td>
+<td>К какому домену обращались и почему запрос признан опасным?</td>
+</tr>
+<tr>
+<td><strong>Solar SIEM</strong></td>
+<td>С какого узла пришла активность и связана ли она с другими событиями?</td>
+</tr>
+<tr>
+<td><strong>Solar EDR</strong></td>
+<td>Какой процесс инициировал запрос и какие действия можно выполнить на узле?</td>
+</tr>
+</tbody>
+</table>
+<p>Ценность интеграции не в дублировании функций, а в последовательном обогащении сигнала: <strong>обнаружить → атрибутировать → расследовать → локализовать</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Все домены, IP-адреса, имена хостов, пользователи и другие значения, приведённые в статье, являются тестовыми и вымышленными данными. Они используются только для демонстрации настройки и последовательности обработки событий.</p>
+</div>
+<h2 id="dns-radar">Роль DNS RADAR в сценарии<a class="headerlink" href="#dns-radar" title="Permanent link">&para;</a></h2>
+<p>DNS RADAR формирует событие об обнаруженном DNS-запросе. В этой статье рассматривается только использование такого события в корреляции с телеметрией Solar EDR.</p>
+<p>Описание вариантов развёртывания DNS RADAR, настройки proxy и интеграции с Solar SIEM приведено в отдельной статье: <a href="https://kb.heftech.ru/integrations/dns-radar-proxy-setup/">Интеграция Solar DNS RADAR и Solar SIEM</a>.</p>
+<p>Для атрибуции конечного узла SIEM использует сведения об активах и события Solar EDR. Журналы корпоративного DNS могут подключаться дополнительно для уточнения источника запроса и ретроспективного поиска.</p>
+<h2 id="_1">Роли продуктов в расследовании<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="solar-dns-radar">Solar DNS RADAR: событие для корреляции<a class="headerlink" href="#solar-dns-radar" title="Permanent link">&para;</a></h3>
+<p>Для данного сценария событие DNS RADAR используется как первичный сигнал с доменом, адресом источника, временем и действием (<code>DETECT</code> или блокировка).</p>
+<p><img alt="Событие Solar DNS RADAR в Solar SIEM" src="../../assets/images/integrations/dns-radar-siem-edr/01-dns-radar-event.png" /></p>
+<p><em>Пример события Solar DNS RADAR: домен, источник, причина срабатывания и действие над запросом.</em></p>
+<h3 id="solar-siem">Solar SIEM: атрибуция и корреляция<a class="headerlink" href="#solar-siem" title="Permanent link">&para;</a></h3>
+<p>После настройки источника и коллектора SIEM принимает событие DNS RADAR и сопоставляет его с событием Solar EDR. В демонстрационном сценарии обязательная корреляция выполняется между двумя событиями: DNS RADAR и Solar EDR. Для атрибуции и корреляции используются:</p>
+<ol>
+<li>доменное имя (<code>fqdn</code> в RADAR и <code>QueryName</code> в событии EDR);</li>
+<li>временное окно, а не только строго одинаковую временную метку;</li>
+<li>адрес источника и имя конечного хоста;</li>
+<li>дополнительные сведения об активе и пользователе.</li>
+</ol>
+<p>После обогащения исходный сигнал может выглядеть так:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Запрашиваемый домен: sample11111.example.com
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Источник события: DNS RADAR
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Категория устройства: DNS Server
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Действие RADAR: DETECT
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Source Address: 10.71.1.57
+</code></pre></div>
+<p>Затем SIEM проверяет историю: были ли обращения к домену раньше, какие узлы обращались к нему, какие аутентификации, сетевые события и процессы наблюдались рядом по времени.</p>
+<h3 id="solar-edr">Solar EDR: процесс и реагирование<a class="headerlink" href="#solar-edr" title="Permanent link">&para;</a></h3>
+<p>EDR дополняет расследование телеметрией конечной точки. В зависимости от версии и настроек источника это могут быть имя процесса, командная строка, родительский процесс, пользователь, хэш файла, время создания процесса и данные DNS-запроса.</p>
+<p>Например:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Имя хоста из события EDR
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>apetrov-nb.heftech.local
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Chrome
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── DNS-запрос: sample11111.example.com
+</code></pre></div>
+<p>Имя хоста из события EDR необходимо для связывания телеметрии конечной точки с результатом корреляции и последующего выполнения действий реагирования именно на этом узле.</p>
+<p>После подтверждения подозрительной активности EDR может использоваться для действий реагирования, доступных в конкретной установке: сетевой изоляции узла, завершения процесса. SIEM в таком случае выступает точкой расследования и оркестрации, но фактическая возможность и результат действия должны подтверждаться ответом EDR.</p>
+<p><img alt="Событие Solar EDR в Solar SIEM" src="../../assets/images/integrations/dns-radar-siem-edr/02-edr-event.png" /></p>
+<p><em>Пример события Solar EDR с конечным узлом, процессом и DNS-доменом.</em></p>
+<h3 id="_2">Исходные сообщения источников<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>Ниже приведены примеры исходных сообщений, которые поступают от DNS RADAR и Solar EDR до нормализации в Solar SIEM.</p>
+<details>
+<summary>Пример исходного события DNS RADAR</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&lt;6&gt;1 2026-12-28T14:33:13Z astra DNS-RADAR 1 alerts-agent - {"request_timestamp":"2026-12-28T14:33:13.879Z","response_timestamp":"2026-12-28T14:33:13.895Z","request_id":34761,"response_code":"SERVFAIL","request_type":"A","request_uuid":"0937f640-23fc-4a9e-b52d-6971d80638d3","proxy_id":"prod-pilot--heftech-proxy1","client_id":"8c9f0419-c7fc-4b04-aa98-2deeaa571686","client_name":"Гефест","source_ip":"10.71.1.57/32/0","fqdn":"sample11111.example.com","action":"DETECT","reason":"BLACKLIST_CAT","reason_name":"Категория домена запрещена для компании","category_ids":[46],"category_names":["Офисные/бизнес-приложения"],"category_external_ids":[21108],"alert_uuid":"72fa08b7-a8c4-482d-b467-7dff757a750a","alert_type":"EVENT"}
+</code></pre></div>
+</details>
+<p>Из события DNS RADAR для корреляции используются запрашиваемый домен <code>fqdn</code>, адрес источника <code>source_ip</code>, время события, действие <code>action</code> и причина срабатывания <code>reason</code>. Значение <code>source_ip</code> в исходном сообщении имеет вид <code>10.71.1.57/32/0</code>; перед сопоставлением из него выделяется IP-адрес <code>10.71.1.57</code>, который используется как значение <code>Source Address</code>.</p>
+<details>
+<summary>Пример исходного события Solar EDR</summary>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;6&gt;1 2026-12-28T14:33:43Z astra EDR 1 alerts-agent - {"id":94791,"events":[{"HostKey":"340578fa-23f8-434e-8142-09572187efa1","HostName":"apetrov-nb","EventType":49152,"PayloadMap":{"CreatorProcessPath":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe","CreatorProcessCmdLine":"\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --source-shortcut-location=desktop","ParentProcessUserDomain":"apetrov-nb.heftech.local","ParentProcessUserName":"apetrov","ProcessCmdLine":"\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService","ProcessCreationTime":"2026-12-28T14:33:41.9691250Z","ProcessPath":"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe","ProcessId":"288","QueryName":"sample11111.example.com","QueryResults":"","QueryResultsIPs":"","QueryStatus":"9002","QueryType":"1","QueryTypeString":"A","UserDomain":"apetrov-nb.heftech.local","UserName":"apetrov"},"InsertedAt":"2026-12-28T14:33:43.4691250Z"}],"created_at":"2026-12-28T14:33:43.9691250Z","name":"dns_query","severity":1,"rule_id":"de1a6381-66bf-46cf-ad41-a6d63eabac5e"}
+</code></pre></div>
+</details>
+<p>Из события Solar EDR для корреляции используются имя хоста <code>HostName</code>, имя DNS-запроса <code>QueryName</code>, пользователь, процесс, командная строка и время создания процесса. В полном событии также могут передаваться идентификаторы хоста и процесса, хэши, сведения о подписи файла, родительском процессе и результатах DNS-запроса.</p>
+<h3 id="_3">Результат корреляции<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>После сопоставления двух исходных событий корреляционное правило формирует единый алерт с контекстом DNS-запроса и конечной точки:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Запрашиваемый домен: sample11111.example.com
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Source Address: 10.71.1.57
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Имя хоста: apetrov-nb
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Домен пользователя: apetrov-nb.heftech.local
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Пользователь: apetrov
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Процесс: chrome.exe
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Действие RADAR: DETECT
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>Корреляция: DNS RADAR + EDR
+</code></pre></div>
+<p>Такой алерт содержит не только факт обнаружения DNS-запроса, но и сведения о хосте, пользователе и процессе, необходимые для создания СИБ и последующего реагирования.</p>
+<h2 id="_4">Рабочий поток и сквозная последовательность<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    A[Рабочая станция] --&gt;|DNS-запрос| B[Корпоративный DNS]
+    B --&gt; C[Solar DNS RADAR]
+    C --&gt;|события RADAR| D[Solar SIEM]
+    B --&gt;|журналы DNS| D
+    E[Solar EDR] --&gt;|события через коллектор| D
+    D --&gt; F{Правило корреляции}
+    F --&gt;|два события сопоставлены| G[Корреляционный алерт]
+    G --&gt; H[Создание СИБ]
+    H --&gt; I[Сценарий реагирования]
+    I --&gt;|интеграция с Solar EDR| J[EDR-агент на хосте]
+    J --&gt;|завершение процесса или сетевая изоляция| K[Результат действия]
+    K --&gt; D</code></pre>
+<h3 id="_5">Сквозная последовательность<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Пользователь запрашивает домен. DNS RADAR обнаруживает этот запрос и формирует событие с действием <code>DETECT</code> и значением <code>Source Address</code> <code>10.71.1.57</code>.</li>
+<li>Событие DNS RADAR и событие Solar EDR поступают в SIEM через настроенные источники и коллекторы.</li>
+<li>Правило <code>[Demo] DNS RADAR + EDR</code> сопоставляет оба события в заданном временном окне. После появления обоих событий правило создаёт корреляционный алерт.</li>
+<li>Правило <code>WorkFlow_CreateNewSecurityEvent_Main</code> обрабатывает корреляционный алерт и создаёт на его основе СИБ.</li>
+<li>К СИБ привязывается сценарий реагирования.</li>
+<li>Сценарий реагирования передаёт согласованное действие в Solar EDR, после чего команда поступает EDR-агенту на конечном хосте.</li>
+<li>EDR-агент выполняет настроенное действие: завершает подозрительный процесс или изолирует хост по сети.</li>
+<li>Результат выполнения команды возвращается в SIEM и сохраняется в контексте СИБ.</li>
+</ol>
+<p>Важно: корреляционное правило только сопоставляет события и создаёт алерт. Создание СИБ выполняется отдельным правилом, а завершение процесса и сетевая изоляция выполняются связанным сценарием реагирования Solar EDR.</p>
+<h2 id="solar-siem_1">Реализация сценария реагирования в Solar SIEM<a class="headerlink" href="#solar-siem_1" title="Permanent link">&para;</a></h2>
+<p>Ниже показан полный тестовый сценарий реагирования: события DNS RADAR и Solar EDR поступают в Solar SIEM, правило корреляции формирует алерт, на его основе создаётся СИБ, после чего к СИБ привязывается сценарий реагирования Solar EDR. Скриншоты в этом разделе иллюстрируют последовательность настройки и проверки именно этого сценария.</p>
+<h3 id="_6">Подключение источников и настройка коллектора<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Перед настройкой корреляции необходимо добавить источники DNS RADAR и Solar EDR и настроить обработку их событий. Для каждого источника выполняются следующие шаги:</p>
+<ol>
+<li><strong>Получить примеры логов источника.</strong> Примеры нужны для определения формата сообщений, типов событий и состава полей. Следует использовать несколько примеров разных типов событий и удалить из них чувствительную информацию.</li>
+<li><strong>Создать и настроить парсер.</strong> Парсер должен извлекать из исходных сообщений необходимые поля: домен, IP-адрес и имя хоста, время события, действие RADAR, а для Solar EDR — хост, пользователь, процесс, родительский процесс и данные DNS-запроса.</li>
+<li><strong>Создать профиль сопоставления.</strong> В профиле задаётся соответствие полей, извлечённых парсером, полям модели данных SIEM.</li>
+<li><strong>Создать нормализатор.</strong> В нормализаторе необходимо указать парсер, выбрать профиль сопоставления и добавить поля, идентифицирующие источник: хост, производителя, продукт и приложение.</li>
+<li><strong>Создать коллектор.</strong> В коллекторе необходимо выбрать тип источника, задать настройки подключения для получения событий и указать созданный нормализатор.</li>
+<li><strong>Проверить результат.</strong> После настройки следует перейти в раздел <strong>Анализ данных → События</strong> и убедиться, что события поступают, корректно разбираются и содержат поля, необходимые для корреляции.</li>
+</ol>
+<p>Если обнаружены ошибки разбора или сопоставления, необходимо проверить настройки парсера и профиля сопоставления.</p>
+<p>В демонстрационном сценарии используются два правила, которые обеспечивают последовательную обработку событий:</p>
+<ol>
+<li><strong><code>[Demo] DNS RADAR + EDR</code></strong> — объединяет события DNS RADAR и Solar EDR и создаёт корреляционный алерт.</li>
+<li><strong><code>WorkFlow_CreateNewSecurityEvent_Main</code></strong> — обрабатывает созданный корреляционный алерт и формирует на его основе событие информационной безопасности (СИБ), к которому привязывается сценарий реагирования.</li>
+</ol>
+<h3 id="1-dns-radar-edr">1. Фильтры DNS RADAR и EDR<a class="headerlink" href="#1-dns-radar-edr" title="Permanent link">&para;</a></h3>
+<p>Правило <code>[Demo] DNS RADAR + EDR</code> содержит два именованных выражения — <code>dns radar</code> и <code>edr</code>.</p>
+<p>Для события DNS RADAR проверяются следующие условия:</p>
+<ul>
+<li><code>Category Device Group = DNS Server</code>;</li>
+<li>наличие записи в каталоге <code>DEMO_dns_request</code>;</li>
+<li><code>Object Name</code> содержит значение <code>@Object Name</code>, полученное из записи справочника <code>DEMO_dns_request</code>;</li>
+<li><code>Action = BLOCK</code> или <code>Action = DETECT</code>;</li>
+<li><code>Object Value = A</code>.</li>
+</ul>
+<p>Для события EDR проверяются:</p>
+<ul>
+<li><code>Category Device Group = XDR</code>;</li>
+<li><code>Product = EDR</code>;</li>
+<li>наличие записи в том же каталоге <code>DEMO_dns_request</code>;</li>
+<li><code>Object Query</code> содержит имя домена из DNS-события.</li>
+</ul>
+<p><img alt="Фильтры правила корреляции DNS RADAR и EDR" src="../../assets/images/integrations/dns-radar-siem-edr/03-correlation-rule-filters.png" /></p>
+<p><em>Фильтры именованных выражений <code>dns radar</code> и <code>edr</code> в правиле корреляции.</em></p>
+<p>В фильтрах используется справочник <code>DEMO_dns_request</code>. В него добавляются домены, которые применяются в демонстрационном сценарии для проверки и корреляции событий DNS RADAR и Solar EDR.</p>
+<p><img alt="Справочник DEMO_dns_request" src="../../assets/images/integrations/dns-radar-siem-edr/04-demo-dns-request.png" /></p>
+<p><em>Справочник <code>DEMO_dns_request</code> с доменами для демонстрационного сценария.</em></p>
+<h3 id="2">2. Обогащение сведениями об узле<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>После нахождения событий правило обращается к справочнику <code>Host_Info</code> и сопоставляет:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>HostIP = Source Address
+</code></pre></div>
+<p>Полученное значение <code>HostName</code> записывается в поле <code>Source User Domain</code>. Это значение затем используется для группировки событий одного узла.</p>
+<p><img alt="Обогащение события сведениями об узле" src="../../assets/images/integrations/dns-radar-siem-edr/05-host-info-enrichment.png" /></p>
+<p><em>Сопоставление адреса источника со справочником <code>Host_Info</code> и получение имени хоста.</em></p>
+<p>Справочник <code>Host_Info</code> содержит соответствие между IP-адресом хоста и его именем. В демонстрационном примере значение <code>Source Address</code> <code>10.71.1.57</code> сопоставляется с записью хоста в справочнике.</p>
+<p><img alt="Справочник Host_Info" src="../../assets/images/integrations/dns-radar-siem-edr/06-host-info.png" /></p>
+<p><em>Справочник <code>Host_Info</code> с IP-адресом и именем конечного хоста.</em></p>
+<h3 id="3">3. Последовательность и создание алерта<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>Для корреляции задаются:</p>
+<ul>
+<li>группировка по полю <code>Source User Domain</code>;</li>
+<li>размер временного окна — <strong>60 секунд</strong>;</li>
+<li>обязательная последовательность <code>dns radar</code> и <code>edr</code>.</li>
+</ul>
+<p>Срабатывание происходит только после появления обоих типов событий в заданном окне. Действие <code>Create alert</code> формирует корреляционный алерт с доменом, адресом и именем узла, пользователем, процессом, родительским процессом, PID и дополнительными полями EDR.</p>
+<p>В демонстрационном прогоне событие DNS RADAR зарегистрировано в <code>14:33:13</code>, а событие Solar EDR — в <code>14:33:43</code>. Разница между событиями составляет около 30 секунд, поэтому оба события попадают в установленное 60-секундное окно корреляции.</p>
+<h3 id="4">4. Проверка корреляционного алерта<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>Результат корреляции можно проверить двумя способами. В разделе <strong>Анализ данных → События</strong> отображаются связанные записи одного тестового прогона:</p>
+<ul>
+<li>исходное событие Solar EDR, полученное через коллектор;</li>
+<li>исходное событие Solar DNS RADAR;</li>
+<li>сформированный корреляционный алерт <code>DNS RADAR + EDR</code> от корреляционного движка.</li>
+</ul>
+<p>Дополнительно наличие созданного алерта можно проверить в разделе <strong>Детектирование → Алерты</strong>. В списке отображаются идентификатор правила корреляции, время создания, ключ детектирования и описание сработки. Это позволяет убедиться, что правило не только сопоставило исходные события, но и создало алерт, который затем может быть обработан правилом формирования СИБ.</p>
+<p><img alt="Корреляционный алерт в разделе «Алерты»" src="../../assets/images/integrations/dns-radar-siem-edr/14-correlation-alerts.png" /></p>
+<p><em>Проверка созданного корреляционного алерта в разделе «Детектирование → Алерты».</em></p>
+<p>В правой панели подробностей корреляционного события доступны обогащённые значения, в том числе:</p>
+<ul>
+<li>конечный хост и имя хоста;</li>
+<li>домен пользователя и имя пользователя;</li>
+<li>идентификатор пользователя и сессии;</li>
+<li>время создания события;</li>
+<li>сведения о процессе и его издателе.</li>
+</ul>
+<p>Таким образом, на одном экране можно проверить первый этап цепочки: исходные события поступили в SIEM, правило сопоставило их, корреляционный алерт был создан и получил контекст конечной точки.</p>
+<p><img alt="Исходные события и корреляционный алерт" src="../../assets/images/integrations/dns-radar-siem-edr/07-source-events-and-alert.png" /></p>
+<p><em>Список событий одного тестового прогона: Solar EDR, Solar DNS RADAR и созданный корреляционный алерт.</em></p>
+<p><img alt="Подробности корреляционного алерта" src="../../assets/images/integrations/dns-radar-siem-edr/08-correlation-alert-details.png" /></p>
+<p><em>Правая панель с обогащёнными сведениями о конечном хосте, пользователе и процессе.</em></p>
+<h3 id="5">5. Создание СИБ<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<p>После проверки корреляционного алерта правило <code>WorkFlow_CreateNewSecurityEvent_Main</code> отслеживает события типа <code>AegisCorrelationAlert</code>. Для алерта проверяется соответствие записи в каталоге <code>WorkFlow_Incident_Settings_by_Customer</code> по заказчику и идентификатору детектирования.</p>
+<p>Если настройки найдены, правило выполняет <code>createSecEvent</code> и передаёт в СИБ:</p>
+<ul>
+<li>имя и ключ инцидента;</li>
+<li>дату обнаружения и создания;</li>
+<li>приоритет и критичность;</li>
+<li>идентификатор и категорию детектирования;</li>
+<li>хост, адрес и пользователя;</li>
+<li>описание сработки;</li>
+<li>имя процесса и родительского процесса;</li>
+<li>PID и Parent PID;</li>
+<li>хэши файлов и процессов;</li>
+<li>идентификатор пайплайна реагирования.</li>
+</ul>
+<p>Для детектирования <code>DNS RADAR + EDR</code> правило выбирает специальные значения полей хоста и процесса, чтобы СИБ была привязана к конечному узлу, а не к DNS-серверу.</p>
+<p>После создания СИБ к ней привязывается сценарий реагирования Solar EDR. Сценарий передаёт согласованное действие в Solar EDR, после чего оно выполняется агентом, установленным на конечном хосте. В зависимости от настройки сценария агент завершает подозрительный процесс или изолирует хост по сети. Результат выполнения и возможная ошибка возвращаются в SIEM и фиксируются в рамках СИБ.</p>
+<p><img alt="Созданное событие информационной безопасности" src="../../assets/images/integrations/dns-radar-siem-edr/09-security-event.png" /></p>
+<p><em>Карточка созданной СИБ с контекстом детектирования, хоста и процесса.</em></p>
+<p><img alt="Пайплайн реагирования Solar EDR" src="../../assets/images/integrations/dns-radar-siem-edr/10-response-pipeline.png" /></p>
+<p><em>Пайплайн реагирования с действиями на конечном узле: завершением процесса и изоляцией хоста.</em></p>
+<p>Сценарий реагирования <strong><code>[Demo] Solar EDR Завершение процессов на хосте / Изоляция хоста</code></strong> запускается из СИБ. Он получает идентификатор конечного хоста и событие ИБ, после чего на этапе локализации передаёт управление скрипту реагирования. В сценарии предусмотрены этапы идентификации, локализации, уничтожения и восстановления, а также два варианта действий на конечном хосте: завершение выбранного процесса и сетевая изоляция.</p>
+<p><img alt="Сценарий реагирования Solar EDR" src="../../assets/images/integrations/dns-radar-siem-edr/11-response-scenario.png" /></p>
+<p><em>Сценарий реагирования с этапом локализации, на котором запускается скрипт Solar EDR.</em></p>
+<p><img alt="Сценарий реагирования Solar EDR" src="../../assets/images/integrations/dns-radar-siem-edr/12-response-script.png" /></p>
+<p><em>Сценарий реагирования с действиями завершения процесса и изоляции конечного хоста.</em></p>
+<p>Сценарий использует интеграцию <strong><code>[Demo] Solar EDR</code></strong>, в которой настроены операции для управления конечным хостом: завершение процессов, изоляция и разблокировка хоста, получение списка хостов и проверка состояния хоста. Для операции завершения процессов передаются идентификатор хоста, PID и имя процесса.</p>
+<p><img alt="Интеграция Solar EDR и операции реагирования" src="../../assets/images/integrations/dns-radar-siem-edr/13-solar-edr-integration.png" /></p>
+<p><em>Интеграция <code>[Demo] Solar EDR</code> с операциями, используемыми сценарием реагирования.</em></p>
+<p>Результат выполнения сценария отображается в карточке СИБ. В тестовом примере система зафиксировала изоляцию хоста на этапе локализации, а на этапе постобработки — выполнение операции разблокировки хоста. Это подтверждает не только запуск сценария, но и результат выполнения действий реагирования.</p>
+<p><img alt="Результат сценария реагирования с изоляцией хоста" src="../../assets/images/integrations/dns-radar-siem-edr/15-security-event-host-isolation.png" /></p>
+<p><em>Карточка СИБ с результатом изоляции хоста и последующей разблокировкой на этапе постобработки.</em></p>
+<h3 id="_7">Атрибуция источника<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>В демонстрационном сценарии SIEM связывает событие DNS RADAR с событием Solar EDR по домену, времени и конечному хосту. Журналы корпоративного DNS могут использоваться дополнительно для уточнения IP-адреса клиента и ретроспективного поиска.</p>
+<h3 id="_8">Контекст события<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>До повышения приоритета полезно проверить роль источника. Запрос мог быть сделан:</p>
+<ul>
+<li>пользовательской рабочей станцией;</li>
+<li>песочницей;</li>
+<li>почтовым шлюзом или URL-сканером;</li>
+<li>системой анализа репутации;</li>
+<li>штатным средством ИБ.</li>
+</ul>
+<p>Одинаковый IOC для пользовательского узла и для песочницы не должен автоматически иметь одинаковый приоритет. Корреляция должна учитывать роль актива и другие события.</p>
+<h3 id="_9">Процесс и реагирование<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Для установленного хоста SIEM ищет EDR-события с тем же доменом, хостом и близким временем. Если найден подозрительный процесс или цепочка процессов, срабатывание получает дополнительный контекст и может быть повышено до инцидента.</p>
+<p>После создания СИБ запускается связанный сценарий реагирования Solar EDR. В рамках настроенной интеграции сценарий передаёт согласованное действие в Solar EDR, после чего оно выполняется на конечном хосте установленным EDR-агентом. Конкретный способ вызова и доступные действия зависят от версии и настроек продуктов.</p>
+<p>Возможные действия сценария:</p>
+<ul>
+<li>завершение подозрительного процесса;</li>
+<li>сетевая изоляция хоста.</li>
+</ul>
+<p>Результат выполнения команды и ошибка, если действие не выполнено, должны возвращаться в SIEM и фиксироваться в СИБ. Автоматические действия следует включать только после проверки качества атрибуции и определения исключений для средств ИБ.</p>
+<h3 id="_10">Диагностика несрабатывания<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>Если корреляционный алерт не создан, необходимо проверить:</p>
+<ol>
+<li>поступили ли в SIEM оба исходных события — DNS RADAR и Solar EDR;</li>
+<li>совпадают ли <code>fqdn</code> и <code>QueryName</code> после нормализации значений;</li>
+<li>попали ли события в установленное 60-секундное окно;</li>
+<li>присутствует ли домен в справочнике <code>DEMO_dns_request</code>;</li>
+<li>корректно ли выделен IP-адрес из <code>source_ip</code> и заполнено поле <code>Source Address</code>;</li>
+<li>найдено ли соответствие IP-адреса в справочнике <code>Host_Info</code>;</li>
+<li>заполнены ли в событии EDR поля <code>HostName</code>, пользователя и процесса;</li>
+<li>соответствуют ли события условиям правила: <code>Category Device Group</code>, <code>Product</code>, <code>Action</code> и <code>Object Value</code>;</li>
+<li>настроена ли запись для детектирования в <code>WorkFlow_Incident_Settings_by_Customer</code>.</li>
+</ol>
+<p>Если корреляционный алерт и СИБ созданы, но действие реагирования не выполнено, дополнительно проверяют доступность EDR-агента, настройки сценария реагирования и результат выполнения операции в Solar EDR.</p>
+<h2 id="_11">Варианты сценария по уровню зрелости<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<h3 id="1">1. Атрибуция<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><strong>DNS RADAR + журналы корпоративного DNS в SIEM</strong>: определить клиентский IP, имя узла и пользователя. Это минимальный практически полезный сценарий.</p>
+<h3 id="2-triage">2. Снижение шума и triage<a class="headerlink" href="#2-triage" title="Permanent link">&para;</a></h3>
+<p><strong>RADAR + SIEM + сведения об активах</strong>: понизить приоритет ожидаемых запросов от песочниц и сканеров, а для пользовательских рабочих станций запустить расследование.</p>
+<h3 id="3_1">3. Расследование конечной точки<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<p><strong>RADAR + SIEM + EDR</strong>: связать домен с хостом, пользователем и процессом, построить временную линию и проверить родительскую цепочку.</p>
+<h3 id="4_1">4. Реагирование<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<p><strong>RADAR + SIEM + EDR Response</strong>: после подтверждения угрозы изолировать узел, завершить процесс или изолировать файл и записать результат операции в карточку инцидента.</p>
+<h2 id="_12">Что проверить перед внедрением<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Коллектор настроен на получение событий DNS RADAR, а в SIEM корректно разбираются поля домена, времени, источника, причины и действия.</li>
+<li>Коллектор настроен на получение событий Solar EDR, включая сведения о хосте, процессе и DNS-запросе.</li>
+<li>При необходимости дополнительной атрибуции и ретроспективного поиска в SIEM настроен сбор журналов корпоративного DNS с адресом клиента.</li>
+<li>Синхронизировано время на источниках, SIEM и EDR.</li>
+<li>Для активов настроены hostname, владелец, пользователь, сегмент и роль (например, <code>sandbox</code> или <code>scanner</code>).</li>
+<li>В EDR присутствует телеметрия DNS и процессных событий, позволяющая связать домен с хостом.</li>
+<li>Настроены исключения для штатных средств ИБ.</li>
+<li>Действия реагирования EDR проверены в тестовой группе и возвращают в SIEM успешный или ошибочный результат.</li>
+</ul>
+<h2 id="_13">Итог<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>Связка <strong>Solar SIEM + DNS RADAR + Solar EDR</strong> показывает, как три системы работают в рамках единого сценария: DNS RADAR формирует событие, Solar EDR передаёт сведения о процессе и конечном хосте, а Solar SIEM объединяет эти данные, создаёт СИБ и запускает реагирование.</p>
+<p>Таким образом, сценарий является рабочим: от обнаружения подозрительного DNS-запроса и его корреляции до создания СИБ и выполнения действия на конечном хосте через EDR-агент. Solar SIEM выступает центральной системой, которая связывает обнаружение, расследование и реагирование в единую управляемую цепочку.</p>
+<h2 id="_14">Связанные материалы<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://kb.heftech.ru/integrations/dns-radar-proxy-setup/">Интеграция Solar DNS RADAR и Solar SIEM</a></li>
+<li><a href="../../to_newer/what_is_siem/">Что такое SIEM?</a></li>
+<li><a href="../../response/overview/">Сценарии реагирования</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <a href="https://heftech.ru" target="_blank" rel="noopener">© 2026 ООО «Гефест Технолоджиз»</a>
+
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
